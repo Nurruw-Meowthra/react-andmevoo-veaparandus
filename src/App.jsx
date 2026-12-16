@@ -1,41 +1,65 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Header from "./components/Header";
 import CourseList from "./components/CourseList";
-import { FavoritesProvider } from "./context/FavoritesContext";
+import { FavoritesContext, FavoritesProvider } from "./context/FavoritesContext";
 import { courses } from "./data";
 
-export default function App() {
+function AppContent() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Kõik");
   const [showFavorites, setShowFavorites] = useState(false);
+  const { favorites } = useContext(FavoritesContext);
 
   const visibleCourses = courses.filter(course => {
     const matchesSearch = course.title.toLowerCase().includes(search.toLowerCase());
     const matchesCategory = category === "Kõik" || course.category === category;
-    return matchesSearch && matchesCategory;
+    const matchesFavorite = !showFavorites || favorites.includes(course.id);
+    return matchesSearch && matchesCategory && matchesFavorite;
   });
 
   return <div className="app">
-    <FavoritesProvider><Header /></FavoritesProvider>
+    <Header />
     <main className="main">
       <section className="intro">
         <p className="eyebrow">ÕPIKESKUSE KOOLITUSED</p>
         <h1>Leia endale sobiv koolitus</h1>
         <p>Otsi kursusi, filtreeri kategooria järgi ja lisa huvipakkuvad lemmikutesse.</p>
       </section>
+      
       <section className="controls">
-        <input type="search" placeholder="Otsi kursuse nime järgi..." value={search}
-          onChange={event => setCategory(event.target.value)} />
+        <input 
+          type="search" placeholder="Otsi kursuse nime järgi..." 
+          value={search}
+          onChange={event => setSearch(event.target.value)} 
+        />
+        
         <select value={category} onChange={event => setCategory(event.target.value)}>
-          <option>Kõik</option><option>Programmeerimine</option><option>Andmeanalüüs</option><option>Veebiarendus</option>
+          <option>Kõik</option>
+          <option>Programmeerimine</option>
+          <option>Andmeanalüüs</option>
+          <option>Veebiarendus</option>
         </select>
+        
         <button className={showFavorites ? "filter-button selected" : "filter-button"}
           onClick={() => setShowFavorites(!showFavorites)}>
           {showFavorites ? "Kõik kursused" : "Ainult lemmikud"}
         </button>
+      
       </section>
-      <CourseList courses={showFavorites ? visibleCourses.filter(course => false) : visibleCourses} />
+      
+      <CourseList courses={visibleCourses} />
+    
     </main>
+    
     <footer className="footer">ÕPIKESKUS · Koolituste kataloogi õppematerjal</footer>
+  
   </div>;
+}
+
+export default function App() {
+  return (
+    <FavoritesProvider>
+      <AppContent />
+    </FavoritesProvider>
+  );
 }

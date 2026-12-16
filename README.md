@@ -57,3 +57,79 @@ Esita parandatud projekt, kus README.md failis asub põhjalik selgitus iga leitu
 Ole valmis näitama koodis props'ide liikumist, oleku loomist ja muutmist ning Context'i Provider'i ja kasutamist.
 
 Rakendus on meelega vigane. Kõik vead ei pruugi olla ühes failis ning mõned vead mõjutavad teineteist. Kontrolli rakendust pärast iga parandust uuesti.
+
+
+# // Tehtud parandused //
+
+### Pikk nool (--->) koodi osades siin tähendab muutust ühelt teisele.
+
+
+### CourseCard.jsx:
+
+Parandused said tehtud ridadel 4, 10, 11,
+    
+kus sai parandatud nime vead.
+    
+4 rida: ```export default function CourseCard({ name, category, length, level, id }) { ---> export default function CourseCard({ title, category, duration, level, id }) {```
+
+10 rida: ```<h3>{name}</h3> ---> <h3>{title}</h3>```
+
+11 rida: ```<p className="duration">{length}</p> ---> <p className="duration">{duration}</p>```
+
+### CourseList.jsx:
+
+Parandus sai tehtud real 7,
+
+kus parandasin nime vea.
+
+7 rida: ```<CourseCard key={course.id} id={course.id} courseName={course.title} ---> <CourseCard key={course.id} id={course.id} title={course.title}```
+
+### App.jsx:
+
+Failis lükkasin lahti koodi osi kergemaks loetavuseks. Read ei pruugi kokku minna. Võtsin parandus read oma faili kohta.
+
+Parandused said tehtud ridadel 1, 4, 7, 11, 16, 17, 21, 33, 50. Lõppus olev export on minu lisatud.
+
+1 rida: ```import { useState } from "react"; ---> import { useContext, useState } from "react";```
+
+4 rida: ```import { FavoritesProvider } from "./context/FavoritesContext"; ---> import { FavoritesContext, FavoritesProvider } from "./context/FavoritesContext";```
+
+7 rida: ```export default function App() { ---> function AppContent() {``` 
+
+Export liikus faili lõppu:
+
+    export default function App() {
+        return (
+            <FavoritesProvider>
+                <AppContent />
+            </FavoritesProvider>
+            );
+        }
+
+11 rida:
+
+Lisasin juurde: ```const { favorites } = useContext(FavoritesContext);```
+
+16 rida:
+
+Lisasin juurde: ```const matchesFavorite = !showFavorites || favorites.includes(course.id);```
+
+17 rida:
+
+```return matchesSearch && matchesCategory; ---> return matchesSearch && matchesCategory && matchesFavorite;```
+
+21 rida:
+
+FavoritesProvideri liigutasin lõppus oleva expordis AppContenti ümber. ```<FavoritesProvider><Header /></FavoritesProvider> ---> <Header />```
+
+33 rida:
+
+```onChange={event => setCategory(event.target.value)} ---> onChange={event => setSearch(event.target.value)}```
+
+50 rida:
+
+```<CourseList courses={showFavorites ? visibleCourses.filter(course => false) : visibleCourses} /> ---> <CourseList courses={showFavorites ? visibleCourses.filter(course => false) : visibleCourses} />```
+
+### Styles.css
+
+Muutsin koodi seal loetavamaks. Enam ei ole kõik ühel real.
